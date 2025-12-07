@@ -2,7 +2,6 @@
 
 A modern, feature-rich Student Report Management System with a stunning glassmorphic UI design. Built entirely with vanilla HTML, CSS, and JavaScript, utilizing localStorage for data persistence.
 
-![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
@@ -191,7 +190,6 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 - Glassmorphic UI design trends
 - Built as a project for educational purposes
 
-## 📞 Support
 
 For support, email vardhana_paluvai@srmap.edu.in or open an issue in the GitHub repository.
 
