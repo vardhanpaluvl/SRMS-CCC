@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal - SRMS</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="animated-bg"></div>
+
+    <div class="portal-wrapper">
+        <div class="container">
+            <!-- Header -->
+            <div class="header glass">
+                <h1>Student Portal</h1>
+                <div class="header-actions">
+                    <div class="user-info">
+                        <div class="user-avatar" style="background: var(--student-gradient);">
+                            <span id="userInitial">S</span>
+                        </div>
+                        <div>
+                            <div style="font-weight: 600;" id="userName">Student</div>
+                            <div style="font-size: 0.85rem; color: var(--text-muted);" id="userRoll">Roll No</div>
+                        </div>
+                    </div>
+                    <button class="logout-btn" onclick="logout()">Logout</button>
+                </div>
+            </div>
+
+            <div id="alert" class="alert"></div>
+
+            <!-- Dashboard Stats -->
+            <div class="dashboard-grid">
+                <div class="stat-card glass">
+                    <h3>Current Semester</h3>
+                    <div class="value" id="semesterValue">-</div>
+                    <div class="label">Semester</div>
+                </div>
+                <div class="stat-card glass">
+                    <h3>CGPA</h3>
+                    <div class="value" id="cgpaValue">-</div>
+                    <div class="label">Cumulative GPA</div>
+                </div>
+                <div class="stat-card glass">
+                    <h3>Enrollment</h3>
+                    <div class="value" style="font-size: 1.2rem;" id="clubValue">-</div>
+                    <div class="label">Club</div>
+                </div>
+            </div>
+
+            <!-- Student Details -->
+            <div class="details-card glass-strong">
+                <h2>My Details</h2>
+                <div class="details-grid">
+                    <div class="detail-item">
+                        <label>Full Name</label>
+                        <div class="value" id="detailName">-</div>
+                    </div>
+                    <div class="detail-item">
+                        <label>Roll Number</label>
+                        <div class="value" id="detailRoll">-</div>
+                    </div>
+                    <div class="detail-item">
+                        <label>Date of Birth</label>
+                        <div class="value" id="detailDob">-</div>
+                    </div>
+                    <div class="detail-item">
+                        <label>Mobile Number</label>
+                        <div class="value" id="detailMobile">-</div>
+                    </div>
+                    <div class="detail-item">
+                        <label>Branch</label>
+                        <div class="value" id="detailBranch">-</div>
+                    </div>
+                    <div class="detail-item">
+                        <label>Degree Type</label>
+                        <div class="value" id="detailDegree">-</div>
+                    </div>
+                    <div class="detail-item">
+                        <label>Father's Name</label>
+                        <div class="value" id="detailFather">-</div>
+                    </div>
+                    <div class="detail-item">
+                        <label>Mother's Name</label>
+                        <div class="value" id="detailMother">-</div>
+                    </div>
+                    <div class="detail-item">
+                        <label>Parent Mobile</label>
+                        <div class="value" id="detailParentMobile">-</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Cards -->
+            <div class="actions-section">
+                <h2 style="margin-bottom: 20px; color: var(--text-light);">Quick Actions</h2>
+                <div class="action-cards">
+                    <div class="action-card glass" onclick="openUpdateMobile()">
+                        <div class="icon">📱</div>
+                        <h3>Update Mobile</h3>
+                        <p>Change your mobile number with OTP verification</p>
+                    </div>
+                    <div class="action-card glass" onclick="openRaiseTicket()">
+                        <div class="icon">🎫</div>
+                        <h3>Raise Ticket</h3>
+                        <p>Submit a request or complaint to admin</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Update Mobile Modal -->
+    <div id="updateMobileModal" class="modal">
+        <div class="modal-content glass-strong">
+            <div class="modal-header">
+                <h2>Update Mobile Number</h2>
+                <button class="close-btn" onclick="closeUpdateMobile()">&times;</button>
+            </div>
+            <div class="form-group">
+                <label>New Mobile Number</label>
+                <input type="tel" id="newMobile" placeholder="Enter new mobile number" maxlength="10">
+            </div>
+            <button class="btn btn-primary" onclick="sendMobileOTP()">
+                <span>Send OTP</span>
+            </button>
+            <div id="mobileOtpSection" style="display: none; margin-top: 20px;">
+                <div class="form-group">
+                    <label>Enter OTP</label>
+                    <input type="text" id="mobileOtp" placeholder="Enter 6-digit OTP" maxlength="6">
+                </div>
+                <button class="btn btn-primary" onclick="verifyMobileOTP()">
+                    <span>Verify & Update</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Raise Ticket Modal -->
+    <div id="raiseTicketModal" class="modal">
+        <div class="modal-content glass-strong">
+            <div class="modal-header">
+                <h2>Raise a Ticket</h2>
+                <button class="close-btn" onclick="closeRaiseTicket()">&times;</button>
+            </div>
+            <div class="form-group">
+                <label>Subject</label>
+                <input type="text" id="ticketSubject" placeholder="Brief subject of your request">
+            </div>
+            <div class="form-group">
+                <label>Message</label>
+                <textarea id="ticketMessage" rows="5"
+                    style="width: 100%; padding: 14px 18px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 10px; color: var(--text-light); font-family: inherit; font-size: 1rem; resize: vertical;"
+                    placeholder="Describe your request or issue in detail"></textarea>
+            </div>
+            <button class="btn btn-primary" onclick="submitTicket()">
+                <span>Submit Ticket</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Change Password Modal -->
+    <div id="changePasswordModal" class="modal">
+        <div class="modal-content glass-strong">
+            <div class="modal-header">
+                <h2>Change Your Password</h2>
+                <button class="close-btn" onclick="skipPasswordChange()">&times;</button>
+            </div>
+            <p style="margin-bottom: 20px; color: var(--text-muted);">
+                Would you like to change your password for better security?
+            </p>
+            <div id="passwordChangeForm">
+                <div class="form-group">
+                    <label>New Password</label>
+                    <input type="password" id="newPassword" placeholder="Enter new password" minlength="6">
+                </div>
+                <div class="form-group">
+                    <label>Confirm New Password</label>
+                    <input type="password" id="confirmPassword" placeholder="Re-enter new password" minlength="6">
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <button class="btn btn-primary" onclick="requestPasswordChangeOTP()">
+                        <span>Change Password</span>
+                    </button>
+                    <button class="btn btn-secondary" onclick="skipPasswordChange()">
+                        <span>Keep Current Password</span>
+                    </button>
+                </div>
+            </div>
+            <div id="passwordOtpSection" style="display: none;">
+                <div class="form-group">
+                    <label>Enter OTP sent to your mobile</label>
+                    <input type="text" id="passwordOtp" placeholder="Enter 6-digit OTP" maxlength="6">
+                </div>
+                <button class="btn btn-primary" onclick="verifyPasswordOTP()">
+                    <span>Verify & Update Password</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Support Buttons -->
+    <div class="support-section">
+        <button class="support-btn chat-btn" onclick="openChat()" title="Chat Support">💬</button>
+        <button class="support-btn call-btn" onclick="callSupport()" title="Call Support">📞</button>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        // Check authentication
+        if (!SessionManager.isLoggedIn() || SessionManager.getSession().type !== 'student') {
+            window.location.href = 'index.html';
+        }
+
+        // Load student data
+        const studentData = SessionManager.getSession().data;
+
+        // Show password change popup on login
+        setTimeout(() => {
+            UIUtils.showModal('changePasswordModal');
+        }, 500);
+
+        // Password Change Functions
+        let passwordChangeOTP = null;
+
+        function skipPasswordChange() {
+            UIUtils.hideModal('changePasswordModal');
+        }
+
+        function requestPasswordChangeOTP() {
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            if (!newPassword || !confirmPassword) {
+                UIUtils.showAlert('Please enter both password fields', 'error');
+                return;
+            }
+
+            if (newPassword.length < 6) {
+                UIUtils.showAlert('Password must be at least 6 characters', 'error');
+                return;
+            }
+
+            if (newPassword !== confirmPassword) {
+                UIUtils.showAlert('Passwords do not match', 'error');
+                return;
+            }
+
+            // Generate OTP
+            const otp = dataManager.generateOTP();
+            dataManager.saveOTP(studentData.mobile, otp);
+            passwordChangeOTP = newPassword; // Store temporarily
+
+            console.log('OTP for password change:', otp);
+            alert(`OTP sent to ${studentData.mobile}\n\nFor demo: Your OTP is ${otp}`);
+
+            document.getElementById('passwordChangeForm').style.display = 'none';
+            document.getElementById('passwordOtpSection').style.display = 'block';
+        }
+
+        function verifyPasswordOTP() {
+            const otp = document.getElementById('passwordOtp').value;
+
+            if (!otp) {
+                UIUtils.showAlert('Please enter OTP', 'error');
+                return;
+            }
+
+            if (dataManager.verifyOTP(studentData.mobile, otp)) {
+                // Update password
+                dataManager.updateStudent(studentData.rollNo, { password: passwordChangeOTP });
+                studentData.password = passwordChangeOTP;
+                SessionManager.setSession('student', studentData);
+
+                UIUtils.showAlert('Password changed successfully!', 'success');
+                UIUtils.hideModal('changePasswordModal');
+
+                // Reset form
+                document.getElementById('newPassword').value = '';
+                document.getElementById('confirmPassword').value = '';
+                document.getElementById('passwordOtp').value = '';
+                document.getElementById('passwordChangeForm').style.display = 'block';
+                document.getElementById('passwordOtpSection').style.display = 'none';
+            } else {
+                UIUtils.showAlert('Invalid or expired OTP', 'error');
+            }
+        }
+
+        // Update header
+        document.getElementById('userName').textContent = studentData.name;
+        document.getElementById('userRoll').textContent = studentData.rollNo;
+        document.getElementById('userInitial').textContent = studentData.name.charAt(0);
+
+        // Update stats
+        document.getElementById('semesterValue').textContent = studentData.currentSemester;
+        document.getElementById('cgpaValue').textContent = studentData.cgpa;
+        document.getElementById('clubValue').textContent = studentData.club;
+
+        // Update details
+        document.getElementById('detailName').textContent = studentData.name;
+        document.getElementById('detailRoll').textContent = studentData.rollNo;
+        document.getElementById('detailDob').textContent = UIUtils.formatDate(studentData.dob);
+        document.getElementById('detailMobile').textContent = studentData.mobile;
+        document.getElementById('detailBranch').textContent = studentData.branch;
+        document.getElementById('detailDegree').textContent = studentData.degreeType;
+        document.getElementById('detailFather').textContent = studentData.fatherName;
+        document.getElementById('detailMother').textContent = studentData.motherName;
+        document.getElementById('detailParentMobile').textContent = studentData.parentMobile;
+
+        // Update Mobile Functions
+        function openUpdateMobile() {
+            UIUtils.showModal('updateMobileModal');
+        }
+
+        function closeUpdateMobile() {
+            UIUtils.hideModal('updateMobileModal');
+            document.getElementById('newMobile').value = '';
+            document.getElementById('mobileOtpSection').style.display = 'none';
+        }
+
+        function sendMobileOTP() {
+            const newMobile = document.getElementById('newMobile').value;
+
+            if (!newMobile || newMobile.length !== 10) {
+                UIUtils.showAlert('Please enter a valid 10-digit mobile number', 'error');
+                return;
+            }
+
+            const otp = dataManager.generateOTP();
+            dataManager.saveOTP(newMobile, otp);
+
+            console.log('OTP for mobile update:', otp);
+            alert(`OTP sent to ${newMobile}\n\nFor demo: Your OTP is ${otp}`);
+
+            document.getElementById('mobileOtpSection').style.display = 'block';
+        }
+
+        function verifyMobileOTP() {
+            const newMobile = document.getElementById('newMobile').value;
+            const otp = document.getElementById('mobileOtp').value;
+
+            if (!otp) {
+                UIUtils.showAlert('Please enter OTP', 'error');
+                return;
+            }
+
+            if (dataManager.verifyOTP(newMobile, otp)) {
+                // Update mobile number
+                dataManager.updateStudent(studentData.rollNo, { mobile: newMobile });
+                studentData.mobile = newMobile;
+                SessionManager.setSession('student', studentData);
+
+                document.getElementById('detailMobile').textContent = newMobile;
+                UIUtils.showAlert('Mobile number updated successfully!', 'success');
+                closeUpdateMobile();
+            } else {
+                UIUtils.showAlert('Invalid or expired OTP', 'error');
+            }
+        }
+
+        // Ticket Functions
+        function openRaiseTicket() {
+            UIUtils.showModal('raiseTicketModal');
+        }
+
+        function closeRaiseTicket() {
+            UIUtils.hideModal('raiseTicketModal');
+            document.getElementById('ticketSubject').value = '';
+            document.getElementById('ticketMessage').value = '';
+        }
+
+        function submitTicket() {
+            const subject = document.getElementById('ticketSubject').value;
+            const message = document.getElementById('ticketMessage').value;
+
+            if (!subject || !message) {
+                UIUtils.showAlert('Please fill in all fields', 'error');
+                return;
+            }
+
+            dataManager.addTicket({
+                type: 'student',
+                rollNo: studentData.rollNo,
+                name: studentData.name,
+                subject,
+                message
+            });
+
+            UIUtils.showAlert('Ticket submitted successfully! Admin will respond soon.', 'success');
+            closeRaiseTicket();
+        }
+
+        // Support Functions
+        function openChat() {
+            alert('Chat support feature\n\nAdmin Email: pvrr@gmail.com\nAdmin Mobile: 8639654365\n\nYou can also raise a ticket for non-urgent queries.');
+        }
+
+        function callSupport() {
+            window.location.href = 'tel:8639654365';
+        }
+    </script>
+</body>
+
+</html>

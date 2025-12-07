@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal - SRMS</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="animated-bg"></div>
+
+    <div class="portal-wrapper">
+        <div class="container">
+            <!-- Header -->
+            <div class="header glass">
+                <h1>Admin Portal</h1>
+                <div class="header-actions">
+                    <div class="user-info">
+                        <div class="user-avatar" style="background: var(--admin-gradient);">
+                            <span>👨‍💼</span>
+                        </div>
+                        <div>
+                            <div style="font-weight: 600;">Administrator</div>
+                            <div style="font-size: 0.85rem; color: var(--text-muted);">Full Access</div>
+                        </div>
+                    </div>
+                    <button class="logout-btn" onclick="logout()">Logout</button>
+                </div>
+            </div>
+
+            <div id="alert" class="alert"></div>
+
+            <!-- Dashboard Stats -->
+            <div class="dashboard-grid">
+                <div class="stat-card glass">
+                    <h3>Total Students</h3>
+                    <div class="value" id="totalStudents">0</div>
+                    <div class="label">Enrolled</div>
+                </div>
+                <div class="stat-card glass">
+                    <h3>Teachers</h3>
+                    <div class="value" id="totalTeachers">0</div>
+                    <div class="label">Faculty</div>
+                </div>
+                <div class="stat-card glass">
+                    <h3>Open Tickets</h3>
+                    <div class="value" id="openTickets">0</div>
+                    <div class="label">Pending</div>
+                </div>
+                <div class="stat-card glass">
+                    <h3>Fee Collection</h3>
+                    <div class="value" style="font-size: 1.3rem;" id="feesPaid">0/0</div>
+                    <div class="label">Students Paid</div>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="glass-strong" style="padding: 30px; margin-top: 30px;">
+                <div class="tabs">
+                    <button class="tab active" onclick="switchTab('students')">Students</button>
+                    <button class="tab" onclick="switchTab('teachers')">Teachers</button>
+                    <button class="tab" onclick="switchTab('tickets')">Tickets</button>
+                    <button class="tab" onclick="switchTab('support')">Support</button>
+                </div>
+
+                <!-- Students Tab -->
+                <div id="studentsTab" class="tab-content active">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h2>Manage Students</h2>
+                        <button class="btn btn-primary btn-sm" onclick="openAddStudent()">
+                            <span>+ Add Student</span>
+                        </button>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Roll No</th>
+                                    <th>Name</th>
+                                    <th>Branch</th>
+                                    <th>Semester</th>
+                                    <th>CGPA</th>
+                                    <th>Fee Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentsTableBody">
+                                <tr>
+                                    <td colspan="7" style="text-align: center; padding: 40px;">Loading...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Teachers Tab -->
+                <div id="teachersTab" class="tab-content">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h2>Manage Teachers</h2>
+                        <button class="btn btn-primary btn-sm" onclick="openAddTeacher()">
+                            <span>+ Add Teacher</span>
+                        </button>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Teacher ID</th>
+                                    <th>Name</th>
+                                    <th>Department</th>
+                                    <th>Subject</th>
+                                    <th>Mobile</th>
+                                    <th>Email</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="teachersTableBody">
+                                <tr>
+                                    <td colspan="7" style="text-align: center; padding: 40px;">Loading...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Tickets Tab -->
+                <div id="ticketsTab" class="tab-content">
+                    <h2 style="margin-bottom: 20px;">Support Tickets</h2>
+
+                    <div class="tabs" style="margin-bottom: 20px;">
+                        <button class="tab active" onclick="switchTicketType('student')">Student Tickets</button>
+                        <button class="tab" onclick="switchTicketType('parent')">Parent Tickets</button>
+                    </div>
+
+                    <div id="studentTickets" class="ticket-list">
+                        <!-- Student tickets will be loaded here -->
+                    </div>
+
+                    <div id="parentTickets" class="ticket-list" style="display: none;">
+                        <!-- Parent tickets will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Support Tab -->
+                <div id="supportTab" class="tab-content">
+                    <h2 style="margin-bottom: 20px;">Admin Contact Information</h2>
+                    <div class="details-grid">
+                        <div class="detail-item">
+                            <label>Admin ID</label>
+                            <div class="value">12136</div>
+                        </div>
+                        <div class="detail-item">
+                            <label>Email</label>
+                            <div class="value">pvrr@gmail.com</div>
+                        </div>
+                        <div class="detail-item">
+                            <label>Mobile</label>
+                            <div class="value">8639654365</div>
+                        </div>
+                    </div>
+
+                    <div
+                        style="margin-top: 30px; padding: 20px; background: rgba(59, 130, 246, 0.1); border-radius: 10px; border: 1px solid rgba(59, 130, 246, 0.3);">
+                        <h3 style="margin-bottom: 15px;">💬 Chat Support</h3>
+                        <p style="color: var(--text-muted); margin-bottom: 15px;">Students and parents can reach you
+                            through:</p>
+                        <ul style="color: var(--text-muted); margin-left: 20px;">
+                            <li>Email support: pvrr@gmail.com</li>
+                            <li>Phone support: 8639654365</li>
+                            <li>Ticket system (see Tickets tab)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Student Modal -->
+    <div id="studentModal" class="modal">
+        <div class="modal-content glass-strong" style="max-width: 700px;">
+            <div class="modal-header">
+                <h2 id="studentModalTitle">Add Student</h2>
+                <button class="close-btn" onclick="closeStudentModal()">&times;</button>
+            </div>
+
+            <div style="max-height: 60vh; overflow-y: auto;">
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px;">
+                    <div class="form-group">
+                        <label>Roll Number *</label>
+                        <input type="text" id="studentRollNo" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password *</label>
+                        <input type="text" id="studentPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Full Name *</label>
+                        <input type="text" id="studentName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Date of Birth *</label>
+                        <input type="date" id="studentDob" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Mobile Number *</label>
+                        <input type="tel" id="studentMobile" maxlength="10" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Branch *</label>
+                        <input type="text" id="studentBranch" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Degree Type *</label>
+                        <select id="studentDegree"
+                            style="width: 100%; padding: 14px 18px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 10px; color: var(--text-light);">
+                            <option>B.Tech</option>
+                            <option>M.Tech</option>
+                            <option>BBA</option>
+                            <option>MBA</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Current Semester *</label>
+                        <input type="number" id="studentSemester" min="1" max="8" required>
+                    </div>
+                    <div class="form-group">
+                        <label>CGPA *</label>
+                        <input type="number" id="studentCgpa" min="0" max="10" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Club</label>
+                        <input type="text" id="studentClub">
+                    </div>
+                    <div class="form-group">
+                        <label>Father's Name *</label>
+                        <input type="text" id="studentFather" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Mother's Name *</label>
+                        <input type="text" id="studentMother" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Parent Mobile *</label>
+                        <input type="tel" id="studentParentMobile" maxlength="10" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Fees Amount *</label>
+                        <input type="number" id="studentFeesAmount" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Fee Status</label>
+                        <select id="studentFeesPaid"
+                            style="width: 100%; padding: 14px 18px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 10px; color: var(--text-light);">
+                            <option value="false">Pending</option>
+                            <option value="true">Paid</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <button class="btn btn-primary" onclick="saveStudent()">
+                    <span id="saveStudentBtnText">Add Student</span>
+                </button>
+                <button class="btn btn-secondary" onclick="closeStudentModal()">
+                    <span>Cancel</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Ticket Modal -->
+    <div id="ticketModal" class="modal">
+        <div class="modal-content glass-strong">
+            <div class="modal-header">
+                <h2>Ticket Details</h2>
+                <button class="close-btn" onclick="closeTicketModal()">&times;</button>
+            </div>
+            <div id="ticketDetails"></div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Teacher Modal -->
+    <div id="teacherModal" class="modal">
+        <div class="modal-content glass-strong">
+            <div class="modal-header">
+                <h2 id="teacherModalTitle">Add Teacher</h2>
+                <button class="close-btn" onclick="closeTeacherModal()">&times;</button>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px;">
+                <div class="form-group">
+                    <label>Teacher ID *</label>
+                    <input type="text" id="teacherId" required>
+                </div>
+                <div class="form-group">
+                    <label>Password *</label>
+                    <input type="text" id="teacherPassword" required>
+                </div>
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" id="teacherName" required>
+                </div>
+                <div class="form-group">
+                    <label>Department *</label>
+                    <input type="text" id="teacherDepartment" required>
+                </div>
+                <div class="form-group">
+                    <label>Subject *</label>
+                    <input type="text" id="teacherSubject" required>
+                </div>
+                <div class="form-group">
+                    <label>Mobile *</label>
+                    <input type="tel" id="teacherMobile" maxlength="10" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="teacherEmail">
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <button class="btn btn-primary" onclick="saveTeacher()">
+                    <span id="saveTeacherBtnText">Add Teacher</span>
+                </button>
+                <button class="btn btn-secondary" onclick="closeTeacherModal()">
+                    <span>Cancel</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        // Check authentication
+        if (!SessionManager.isLoggedIn() || SessionManager.getSession().type !== 'admin') {
+            window.location.href = 'index.html';
+        }
+
+        let editingRollNo = null;
+
+        // Load dashboard data
+        function loadDashboard() {
+            const students = dataManager.getStudents();
+            const teachers = dataManager.getTeachers();
+            const tickets = dataManager.getTickets();
+
+            document.getElementById('totalStudents').textContent = students.length;
+            document.getElementById('totalTeachers').textContent = teachers.length;
+
+            const openTicketsCount = tickets.filter(t => t.status === 'open').length;
+            document.getElementById('openTickets').textContent = openTicketsCount;
+
+            const paidCount = students.filter(s => s.feesPaid).length;
+            document.getElementById('feesPaid').textContent = `${paidCount}/${students.length}`;
+
+            loadStudents();
+            loadTeachers();
+            loadTickets();
+        }
+
+        // Load students table
+        function loadStudents() {
+            const students = dataManager.getStudents();
+            const tbody = document.getElementById('studentsTableBody');
+
+            if (students.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; padding: 40px; color: var(--text-muted);">No students found. Click "Add Student" to get started.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = students.map(student => `
+                <tr>
+                    <td>${student.rollNo}</td>
+                    <td>${student.name}</td>
+                    <td>${student.branch}</td>
+                    <td>${student.currentSemester}</td>
+                    <td>${student.cgpa}</td>
+                    <td>
+                        ${student.feesPaid
+                    ? '<span class="badge badge-success">Paid</span>'
+                    : '<span class="badge badge-warning">Pending</span>'}
+                    </td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn btn-sm btn-edit" onclick="editStudent('${student.rollNo}')">Edit</button>
+                            <button class="btn btn-sm btn-delete" onclick="deleteStudent('${student.rollNo}')">Delete</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Tab switching
+        function switchTab(tab) {
+            // Update tab buttons
+            document.querySelectorAll('.tabs .tab').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Update tab content
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(tab + 'Tab').classList.add('active');
+
+            // Load data if needed
+            if (tab === 'tickets') {
+                loadTickets();
+            }
+        }
+
+        // Load teachers table
+        function loadTeachers() {
+            const teachers = dataManager.getTeachers();
+            const tbody = document.getElementById('teachersTableBody');
+
+            if (!tbody) return;
+
+            if (teachers.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; padding: 40px; color: var(--text-muted);">No teachers found. Click "+ Add Teacher" to get started.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = teachers.map(teacher => `
+                <tr>
+                    <td>${teacher.id}</td>
+                    <td>${teacher.name}</td>
+                    <td>${teacher.department}</td>
+                    <td>${teacher.subject}</td>
+                    <td>${teacher.mobile}</td>
+                    <td>${teacher.email || '-'}</td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn btn-sm btn-edit" onclick="editTeacher('${teacher.id}')">Edit</button>
+                            <button class="btn btn-sm btn-delete" onclick="deleteTeacher('${teacher.id}')">Delete</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Teacher CRUD operations
+        let editingTeacherId = null;
+
+        function openAddTeacher() {
+            editingTeacherId = null;
+            document.getElementById('teacherModalTitle').textContent = 'Add Teacher';
+            document.getElementById('saveTeacherBtnText').textContent = 'Add Teacher';
+
+            document.getElementById('teacherId').value = '';
+            document.getElementById('teacherId').disabled = false;
+            document.getElementById('teacherPassword').value = '';
+            document.getElementById('teacherName').value = '';
+            document.getElementById('teacherDepartment').value = '';
+            document.getElementById('teacherSubject').value = '';
+            document.getElementById('teacherMobile').value = '';
+            document.getElementById('teacherEmail').value = '';
+
+            UIUtils.showModal('teacherModal');
+        }
+
+        function editTeacher(id) {
+            editingTeacherId = id;
+            const teacher = dataManager.getTeacherById(id);
+
+            if (!teacher) return;
+
+            document.getElementById('teacherModalTitle').textContent = 'Edit Teacher';
+            document.getElementById('saveTeacherBtnText').textContent = 'Update Teacher';
+
+            document.getElementById('teacherId').value = teacher.id;
+            document.getElementById('teacherId').disabled = true;
+            document.getElementById('teacherPassword').value = teacher.password;
+            document.getElementById('teacherName').value = teacher.name;
+            document.getElementById('teacherDepartment').value = teacher.department;
+            document.getElementById('teacherSubject').value = teacher.subject;
+            document.getElementById('teacherMobile').value = teacher.mobile;
+            document.getElementById('teacherEmail').value = teacher.email || '';
+
+            UIUtils.showModal('teacherModal');
+        }
+
+        function saveTeacher() {
+            const teacherData = {
+                id: document.getElementById('teacherId').value.trim(),
+                password: document.getElementById('teacherPassword').value.trim(),
+                name: document.getElementById('teacherName').value.trim(),
+                department: document.getElementById('teacherDepartment').value.trim(),
+                subject: document.getElementById('teacherSubject').value.trim(),
+                mobile: document.getElementById('teacherMobile').value.trim(),
+                email: document.getElementById('teacherEmail').value.trim()
+            };
+
+            if (!teacherData.id || !teacherData.password || !teacherData.name || !teacherData.department || !teacherData.subject || !teacherData.mobile) {
+                UIUtils.showAlert('Please fill in all required fields', 'error');
+                return;
+            }
+
+            if (editingTeacherId) {
+                dataManager.updateTeacher(teacherData.id, teacherData);
+                UIUtils.showAlert('Teacher updated successfully!', 'success');
+            } else {
+                dataManager.addTeacher(teacherData);
+                UIUtils.showAlert('Teacher added successfully!', 'success');
+            }
+
+            closeTeacherModal();
+            loadTeachers();
+            document.getElementById('totalTeachers').textContent = dataManager.getTeachers().length;
+        }
+
+        function deleteTeacher(id) {
+            if (confirm('Are you sure you want to delete this teacher?')) {
+                dataManager.deleteTeacher(id);
+                UIUtils.showAlert('Teacher deleted successfully!', 'success');
+                loadTeachers();
+                document.getElementById('totalTeachers').textContent = dataManager.getTeachers().length;
+            }
+        }
+
+        function closeTeacherModal() {
+            UIUtils.hideModal('teacherModal');
+        }
+
+        // Student CRUD operations
+        function openAddStudent() {
+            editingRollNo = null;
+            document.getElementById('studentModalTitle').textContent = 'Add Student';
+            document.getElementById('saveStudentBtnText').textContent = 'Add Student';
+
+            // Clear form
+            document.getElementById('studentRollNo').value = '';
+            document.getElementById('studentRollNo').disabled = false;
+            document.getElementById('studentPassword').value = 'student123';
+            document.getElementById('studentName').value = '';
+            document.getElementById('studentDob').value = '';
+            document.getElementById('studentMobile').value = '';
+            document.getElementById('studentBranch').value = '';
+            document.getElementById('studentDegree').value = 'B.Tech';
+            document.getElementById('studentSemester').value = '1';
+            document.getElementById('studentCgpa').value = '0';
+            document.getElementById('studentClub').value = '';
+            document.getElementById('studentFather').value = '';
+            document.getElementById('studentMother').value = '';
+            document.getElementById('studentParentMobile').value = '';
+            document.getElementById('studentFeesAmount').value = '75000';
+            document.getElementById('studentFeesPaid').value = 'false';
+
+            UIUtils.showModal('studentModal');
+        }
+
+        function editStudent(rollNo) {
+            editingRollNo = rollNo;
+            const student = dataManager.getStudentByRollNo(rollNo);
+
+            if (!student) return;
+
+            document.getElementById('studentModalTitle').textContent = 'Edit Student';
+            document.getElementById('saveStudentBtnText').textContent = 'Update Student';
+
+            // Fill form
+            document.getElementById('studentRollNo').value = student.rollNo;
+            document.getElementById('studentRollNo').disabled = false; // Allow roll number change
+            document.getElementById('studentPassword').value = student.password;
+            document.getElementById('studentName').value = student.name;
+            document.getElementById('studentDob').value = student.dob;
+            document.getElementById('studentMobile').value = student.mobile;
+            document.getElementById('studentBranch').value = student.branch;
+            document.getElementById('studentDegree').value = student.degreeType;
+            document.getElementById('studentSemester').value = student.currentSemester;
+            document.getElementById('studentCgpa').value = student.cgpa;
+            document.getElementById('studentClub').value = student.club;
+            document.getElementById('studentFather').value = student.fatherName;
+            document.getElementById('studentMother').value = student.motherName;
+            document.getElementById('studentParentMobile').value = student.parentMobile;
+            document.getElementById('studentFeesAmount').value = student.feesAmount;
+            document.getElementById('studentFeesPaid').value = student.feesPaid.toString();
+
+            UIUtils.showModal('studentModal');
+        }
+
+        function saveStudent() {
+            const studentData = {
+                rollNo: document.getElementById('studentRollNo').value,
+                password: document.getElementById('studentPassword').value,
+                name: document.getElementById('studentName').value,
+                dob: document.getElementById('studentDob').value,
+                mobile: document.getElementById('studentMobile').value,
+                branch: document.getElementById('studentBranch').value,
+                degreeType: document.getElementById('studentDegree').value,
+                currentSemester: parseInt(document.getElementById('studentSemester').value),
+                cgpa: parseFloat(document.getElementById('studentCgpa').value),
+                club: document.getElementById('studentClub').value,
+                fatherName: document.getElementById('studentFather').value,
+                motherName: document.getElementById('studentMother').value,
+                parentMobile: document.getElementById('studentParentMobile').value,
+                feesAmount: parseInt(document.getElementById('studentFeesAmount').value),
+                feesPaid: document.getElementById('studentFeesPaid').value === 'true'
+            };
+
+            // Validate
+            if (!studentData.rollNo || !studentData.name || !studentData.mobile) {
+                UIUtils.showAlert('Please fill in all required fields', 'error');
+                return;
+            }
+
+            if (editingRollNo) {
+                // Check if roll number changed
+                if (editingRollNo !== studentData.rollNo) {
+                    // Check if new roll number already exists
+                    if (dataManager.getStudentByRollNo(studentData.rollNo)) {
+                        UIUtils.showAlert('A student with this roll number already exists', 'error');
+                        return;
+                    }
+                    // Delete old record and add new one with new roll number
+                    dataManager.deleteStudent(editingRollNo);
+                    dataManager.addStudent(studentData);
+                    UIUtils.showAlert('Student updated successfully! (Roll number changed)', 'success');
+                } else {
+                    // Regular update
+                    dataManager.updateStudent(editingRollNo, studentData);
+                    UIUtils.showAlert('Student updated successfully!', 'success');
+                }
+            } else {
+                // Add new student
+                if (dataManager.getStudentByRollNo(studentData.rollNo)) {
+                    UIUtils.showAlert('Student with this roll number already exists', 'error');
+                    return;
+                }
+                dataManager.addStudent(studentData);
+                UIUtils.showAlert('Student added successfully!', 'success');
+            }
+
+            closeStudentModal();
+            loadDashboard();
+        }
+
+        function deleteStudent(rollNo) {
+            if (confirm('Are you sure you want to delete this student? This action cannot be undone.')) {
+                dataManager.deleteStudent(rollNo);
+                UIUtils.showAlert('Student deleted successfully', 'success');
+                loadDashboard();
+            }
+        }
+
+        function closeStudentModal() {
+            UIUtils.hideModal('studentModal');
+        }
+
+        // Load and display tickets
+        function loadTickets() {
+            const allTickets = dataManager.getTickets();
+            const studentTickets = allTickets.filter(t => t.type !== 'parent-to-admin');
+            const parentTickets = allTickets.filter(t => t.type === 'parent-to-admin');
+
+            renderTickets(studentTickets, 'studentTickets');
+            renderTickets(parentTickets, 'parentTickets');
+        }
+
+        function renderTickets(tickets, containerId) {
+            const container = document.getElementById(containerId);
+
+            if (!container) return;
+
+            if (tickets.length === 0) {
+                container.innerHTML = '<p style="text-align: center; padding: 40px; color: var(--text-muted);">No tickets found</p>';
+                return;
+            }
+
+            container.innerHTML = tickets.map(ticket => `
+                <div class="glass" style="padding: 20px; margin-bottom: 15px; cursor: pointer;" onclick="viewTicket('${ticket.id}')">
+                    <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 10px;">
+                        <div>
+                            <h3 style="margin-bottom: 5px;">${ticket.subject || 'No Subject'}</h3>
+                            <p style="font-size: 0.9rem; color: var(--text-muted);">
+                                ${ticket.name || 'Unknown'} ${ticket.rollNo ? `(${ticket.rollNo})` : ticket.mobile ? `(${ticket.mobile})` : ''} • ${new Date(ticket.timestamp || Date.now()).toLocaleString()}
+                            </p>
+                        </div>
+                        <span class="badge ${ticket.status === 'open' ? 'badge-warning' : 'badge-success'}">
+                            ${ticket.status || 'open'}
+                        </span>
+                    </div>
+                    <p style="color: var(--text-muted); font-size: 0.95rem;">${(ticket.message || '').substring(0, 100)}${ticket.message && ticket.message.length > 100 ? '...' : ''}</p>
+                </div>
+            `).join('');
+        }
+
+        function switchTicketType(type) {
+            document.querySelectorAll('#ticketsTab .tabs .tab').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            document.getElementById('studentTickets').style.display = type === 'student' ? 'block' : 'none';
+            document.getElementById('parentTickets').style.display = type === 'parent' ? 'block' : 'none';
+        }
+
+        function viewTicket(ticketId) {
+            const ticket = dataManager.getTickets().find(t => t.id === ticketId);
+            if (!ticket) return;
+
+            const details = `
+                <div class="detail-item" style="margin-bottom: 15px;">
+                    <label>Ticket ID</label>
+                    <div class="value">${ticket.id}</div>
+                </div>
+                <div class="detail-item" style="margin-bottom: 15px;">
+                    <label>Status</label>
+                    <div class="value">
+                        <span class="badge ${ticket.status === 'open' ? 'badge-warning' : 'badge-success'}">
+                            ${ticket.status}
+                        </span>
+                    </div>
+                </div>
+                <div class="detail-item" style="margin-bottom: 15px;">
+                    <label>From</label>
+                    <div class="value">${ticket.name} (${ticket.rollNo})</div>
+                </div>
+                <div class="detail-item" style="margin-bottom: 15px;">
+                    <label>Type</label>
+                    <div class="value">${ticket.type}</div>
+                </div>
+                <div class="detail-item" style="margin-bottom: 15px;">
+                    <label>Date</label>
+                    <div class="value">${new Date(ticket.timestamp).toLocaleString()}</div>
+                </div>
+                <div class="detail-item" style="margin-bottom: 15px;">
+                    <label>Subject</label>
+                    <div class="value">${ticket.subject}</div>
+                </div>
+                <div class="detail-item" style="margin-bottom: 20px;">
+                    <label>Message</label>
+                    <div class="value">${ticket.message}</div>
+                </div>
+                ${ticket.status === 'open' ? `
+                    <button class="btn btn-primary" onclick="closeTicket('${ticket.id}')">
+                        <span>Mark as Closed</span>
+                    </button>
+                ` : ''}
+            `;
+
+            document.getElementById('ticketDetails').innerHTML = details;
+            UIUtils.showModal('ticketModal');
+        }
+
+        function closeTicket(ticketId) {
+            dataManager.updateTicketStatus(ticketId, 'closed');
+            UIUtils.showAlert('Ticket marked as closed', 'success');
+            closeTicketModal();
+            loadDashboard();
+        }
+
+        function closeTicketModal() {
+            UIUtils.hideModal('ticketModal');
+        }
+
+        // Initialize
+        loadDashboard();
+    </script>
+</body>
+
+</html>

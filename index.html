@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SRMS - Student Report Management System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="animated-bg"></div>
+
+    <div class="login-wrapper">
+        <div class="login-container glass-strong">
+            <div class="logo">
+                <h1>SRMS</h1>
+                <p>Student Report Management System</p>
+            </div>
+
+            <div id="alert" class="alert"></div>
+
+            <div class="role-selection">
+                <div class="role-btn active" data-role="student" onclick="selectRole('student')">
+                    <h3>👨‍🎓</h3>
+                    <p>Student</p>
+                </div>
+                <div class="role-btn parent" data-role="parent" onclick="selectRole('parent')">
+                    <h3>👪</h3>
+                    <p>Parent</p>
+                </div>
+                <div class="role-btn teacher" data-role="teacher" onclick="selectRole('teacher')">
+                    <h3>👨‍🏫</h3>
+                    <p>Teacher</p>
+                </div>
+                <div class="role-btn admin" data-role="admin" onclick="selectRole('admin')">
+                    <h3>👨‍💼</h3>
+                    <p>Admin</p>
+                </div>
+            </div>
+
+            <form onsubmit="handleLogin(event)">
+                <div id="loginFormContainer">
+                    <div class="form-group">
+                        <label>Roll Number</label>
+                        <input type="text" id="rollNo" placeholder="Enter your roll number" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="password" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <span>Login as Student</span>
+                    </button>
+                </div>
+            </form>
+
+            <div
+                style="margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.85rem; color: var(--text-muted);">
+                <p><strong>Demo Credentials:</strong></p>
+                <p>Student: CS2021001 / student123</p>
+                <p>Parent: 9876543211 (OTP will be shown)</p>
+                <p>Teacher: T1 / 1</p>
+                <p>Admin: 12136 / 2006</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

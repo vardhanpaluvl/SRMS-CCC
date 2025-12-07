@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parent Portal - SRMS</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="animated-bg"></div>
+
+    <div class="portal-wrapper">
+        <div class="container">
+            <!-- Header -->
+            <div class="header glass">
+                <h1>Parent Portal</h1>
+                <div class="header-actions">
+                    <div class="user-info">
+                        <div class="user-avatar" style="background: var(--parent-gradient);">
+                            <span>👪</span>
+                        </div>
+                        <div>
+                            <div style="font-weight: 600;">Parent</div>
+                            <div style="font-size: 0.85rem; color: var(--text-muted);" id="parentMobile">Mobile</div>
+                        </div>
+                    </div>
+                    <button class="logout-btn" onclick="logout()">Logout</button>
+                </div>
+            </div>
+
+            <div id="alert" class="alert"></div>
+
+            <!-- Child Info Header -->
+            <div class="details-card glass" style="margin-bottom: 30px;">
+                <h2 style="margin-bottom: 15px;">Your Child's Information</h2>
+                <div style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap;">
+                    <div class="user-avatar"
+                        style="background: var(--student-gradient); width: 60px; height: 60px; font-size: 1.5rem;">
+                        <span id="childInitial">S</span>
+                    </div>
+                    <div style="flex: 1;">
+                        <h3 style="font-size: 1.5rem; margin-bottom: 5px;" id="childName">-</h3>
+                        <p style="color: var(--text-muted);">
+                            <span id="childRoll">-</span> |
+                            <span id="childBranch">-</span> |
+                            <span id="childDegree">-</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fee Information -->
+            <div class="dashboard-grid">
+                <div class="stat-card glass">
+                    <h3>Current Semester</h3>
+                    <div class="value" id="semesterValue">-</div>
+                    <div class="label">Semester</div>
+                </div>
+                <div class="stat-card glass">
+                    <h3>CGPA</h3>
+                    <div class="value" id="cgpaValue">-</div>
+                    <div class="label">Academic Performance</div>
+                </div>
+                <div class="stat-card glass">
+                    <h3>Fee Status</h3>
+                    <div class="value" style="font-size: 1.3rem;" id="feeStatus">-</div>
+                    <div class="label">Semester Fees</div>
+                </div>
+            </div>
+
+            <!-- Child Details -->
+            <div class="details-card glass-strong">
+                <h2>Detailed Information</h2>
+                <div class="details-grid">
+                    <div class="detail-item">
+                        <label>Full Name</label>
+                        <div class="value" id="detailName">-</div>
+                    </div>
+                    <div class="detail-item">
+                        <label>Roll Number</label>
+                        <div class="value" id="detailRoll">-</div>
+                    </div>
+                    <div class="detail-item">
+                        <label>Date of Birth</label>
+                        <div class="value" id="detailDob">-</div>
+                    </div>
+                    <div class="detail-item">
+                        <label>Mobile Number</label>
+                        <div class="value" id="detailMobile">-</div>
+                    </div>
+                    <div class="detail-item">
+                        <label>Branch</label>
+                        <div class="value" id="detailBranch">-</div>
+                    </div>
+                    <div class="detail-item">
+                        <label>Degree Type</label>
+                        <div class="value" id="detailDegree">-</div>
+                    </div>
+                    <div class="detail-item">
+                        <label>Current CGPA</label>
+                        <div class="value" id="detailCgpa">-</div>
+                    </div>
+                    <div class="detail-item">
+                        <label>Club Enrolled</label>
+                        <div class="value" id="detailClub">-</div>
+                    </div>
+                    <div class="detail-item">
+                        <label>Father's Name</label>
+                        <div class="value" id="detailFather">-</div>
+                    </div>
+                    <div class="detail-item">
+                        <label>Mother's Name</label>
+                        <div class="value" id="detailMother">-</div>
+                    </div>
+                    <div class="detail-item">
+                        <label>Parent Contact</label>
+                        <div class="value" id="detailParentMobile">-</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Cards -->
+            <div class="actions-section">
+                <h2 style="margin-bottom: 20px; color: var(--text-light);">Quick Actions</h2>
+                <div class="action-cards">
+                    <div class="action-card glass" onclick="openPayFee()" id="payFeeCard">
+                        <div class="icon">💳</div>
+                        <h3>Pay Fees</h3>
+                        <p>Pay semester fees securely online</p>
+                    </div>
+                    <div class="action-card glass" onclick="openContactAdmin()">
+                        <div class="icon">📧</div>
+                        <h3>Contact Admin</h3>
+                        <p>Get in touch with administration</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pay Fee Modal -->
+    <div id="payFeeModal" class="modal">
+        <div class="modal-content glass-strong">
+            <div class="modal-header">
+                <h2>Pay Semester Fees</h2>
+                <button class="close-btn" onclick="closePayFee()">&times;</button>
+            </div>
+            <div style="margin-bottom: 20px;">
+                <div class="detail-item" style="margin-bottom: 15px;">
+                    <label>Student Name</label>
+                    <div class="value" id="feeStudentName">-</div>
+                </div>
+                <div class="detail-item" style="margin-bottom: 15px;">
+                    <label>Roll Number</label>
+                    <div class="value" id="feeRollNo">-</div>
+                </div>
+                <div class="detail-item" style="margin-bottom: 20px;">
+                    <label>Fee Amount</label>
+                    <div class="value" style="font-size: 1.5rem; color: var(--parent-primary);" id="feeAmount">-</div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Payment Method</label>
+                <select
+                    style="width: 100%; padding: 14px 18px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 10px; color: var(--text-light); font-size: 1rem;">
+                    <option>UPI</option>
+                    <option>Net Banking</option>
+                    <option>Debit Card</option>
+                    <option>Credit Card</option>
+                </select>
+            </div>
+            <button class="btn btn-primary" onclick="processFeePayment()">
+                <span>Proceed to Pay</span>
+            </button>
+            <p style="margin-top: 15px; font-size: 0.85rem; color: var(--text-muted); text-align: center;">
+                🔒 Secure payment gateway (Demo mode)
+            </p>
+        </div>
+    </div>
+
+    <!-- Support Buttons -->
+    <div class="support-section">
+        <button class="support-btn call-btn" onclick="callSupport()" title="Call Support">📞</button>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        // Check authentication
+        if (!SessionManager.isLoggedIn() || SessionManager.getSession().type !== 'parent') {
+            window.location.href = 'index.html';
+        }
+
+        // Load parent and student data
+        const session = SessionManager.getSession().data;
+        const studentData = session.student;
+
+        // Update header
+        document.getElementById('parentMobile').textContent = session.mobile;
+
+        // Update child info
+        document.getElementById('childInitial').textContent = studentData.name.charAt(0);
+        document.getElementById('childName').textContent = studentData.name;
+        document.getElementById('childRoll').textContent = studentData.rollNo;
+        document.getElementById('childBranch').textContent = studentData.branch;
+        document.getElementById('childDegree').textContent = studentData.degreeType;
+
+        // Update stats
+        document.getElementById('semesterValue').textContent = studentData.currentSemester;
+        document.getElementById('cgpaValue').textContent = studentData.cgpa;
+
+        const feeStatusEl = document.getElementById('feeStatus');
+        if (studentData.feesPaid) {
+            feeStatusEl.innerHTML = '<span class="badge badge-success">✓ Paid</span>';
+        } else {
+            feeStatusEl.innerHTML = '<span class="badge badge-warning">⚠ Pending</span>';
+        }
+
+        // Update details
+        document.getElementById('detailName').textContent = studentData.name;
+        document.getElementById('detailRoll').textContent = studentData.rollNo;
+        document.getElementById('detailDob').textContent = UIUtils.formatDate(studentData.dob);
+        document.getElementById('detailMobile').textContent = studentData.mobile;
+        document.getElementById('detailBranch').textContent = studentData.branch;
+        document.getElementById('detailDegree').textContent = studentData.degreeType;
+        document.getElementById('detailCgpa').textContent = studentData.cgpa;
+        document.getElementById('detailClub').textContent = studentData.club;
+        document.getElementById('detailFather').textContent = studentData.fatherName;
+        document.getElementById('detailMother').textContent = studentData.motherName;
+        document.getElementById('detailParentMobile').textContent = studentData.parentMobile;
+
+        // Hide pay fee card if already paid
+        if (studentData.feesPaid) {
+            document.getElementById('payFeeCard').style.display = 'none';
+        }
+
+        // Fee Payment Functions
+        function openPayFee() {
+            if (studentData.feesPaid) {
+                UIUtils.showAlert('Fees already paid for this semester', 'info');
+                return;
+            }
+
+            document.getElementById('feeStudentName').textContent = studentData.name;
+            document.getElementById('feeRollNo').textContent = studentData.rollNo;
+            document.getElementById('feeAmount').textContent = UIUtils.formatCurrency(studentData.feesAmount);
+
+            UIUtils.showModal('payFeeModal');
+        }
+
+        function closePayFee() {
+            UIUtils.hideModal('payFeeModal');
+        }
+
+        function processFeePayment() {
+            // Simulate payment processing
+            const btn = event.target;
+            btn.disabled = true;
+            btn.innerHTML = '<span>Processing...</span>';
+
+            setTimeout(() => {
+                // Update fee status
+                dataManager.updateStudent(studentData.rollNo, { feesPaid: true });
+                studentData.feesPaid = true;
+                SessionManager.setSession('parent', { mobile: session.mobile, student: studentData });
+
+                // Update UI
+                document.getElementById('feeStatus').innerHTML = '<span class="badge badge-success">✓ Paid</span>';
+                document.getElementById('payFeeCard').style.display = 'none';
+
+                UIUtils.showAlert('Payment successful! Fees paid for semester ' + studentData.currentSemester, 'success');
+                closePayFee();
+
+                btn.disabled = false;
+                btn.innerHTML = '<span>Proceed to Pay</span>';
+            }, 2000);
+        }
+
+        // Contact Functions
+        function openContactAdmin() {
+            alert('Contact Administration\n\nEmail: pvrr@gmail.com\nPhone: 8639654365\n\nOffice Hours: Mon-Fri, 9 AM - 5 PM');
+        }
+
+        function callSupport() {
+            window.location.href = 'tel:8639654365';
+        }
+    </script>
+</body>
+
+</html>
