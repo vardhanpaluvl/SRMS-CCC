@@ -64,8 +64,7 @@ A modern, feature-rich Student Report Management System with a stunning glassmor
    - Simply open `index.html` in your web browser
    - Or use a local development server:
    ```bash
-   # Using Python
-   python -m http.server 8000
+
    
    # Using Node.js
    npx serve
